@@ -18,15 +18,15 @@ The development server is available at http://localhost:1313. Use
 `workshop run -- preview` to preview the built site with Cloudflare's local runtime.
 Run `workshop refresh` after changing SDK definitions.
 
-Workshop supplies Node.js, Hugo extended and Dart Sass. Wrangler dependencies
-are locked in npm. Production assets are generated into `public/`.
+Workshop supplies Node.js, Hugo extended and Dart Sass. Cloudflare CLI (`cf`)
+uses Wrangler internally to package production assets from `public/`.
 Individual static assets must not exceed 25 MiB.
 
 ## Publishing
 
 Pushes to `main` publish the `tabor-consulting` Worker. Configure the repository
 variable `CLOUDFLARE_ACCOUNT_ID` and secret `CLOUDFLARE_API_TOKEN`.
-Pull requests build and validate without publishing.
+Pull requests build and validate with `cf` without publishing.
 
 To build, validate and publish locally with both variables exported:
 
